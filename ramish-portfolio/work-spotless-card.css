@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Spotless Card Integration Inside Existing .projects List
+   ========================================================================== */
+
+.projects__item--spotless > a {
+    align-items: center;
+}
+
+.projects__spotless-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.projects__thumb {
+    flex: 0 0 auto;
+    width: 3.75rem;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.55rem;
+    overflow: hidden;
+    border: 1px solid rgba(38, 16, 12, 0.16);
+    background: var(--kraft);
+    box-shadow: 0 8px 18px -12px rgba(38, 16, 12, 0.35);
+}
+
+.projects__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.projects__title-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.projects__badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--olive);
+    transition: color 0.2s ease;
+}
+
+.projects__item--spotless > a:hover .projects__badge,
+.projects__item--spotless > a:focus-visible .projects__badge {
+    color: var(--olive-pale);
+}
+
+@media (max-width: 1100px) {
+    .projects__item--spotless .projects__go > span {
+        display: inline;
+    }
+}
+
+@media (max-width: 760px) {
+    .projects__item--spotless > a {
+        grid-template-columns: 1fr auto;
+    }
+
+    .projects__item--spotless .projects__what {
+        grid-area: 2 / 1 / 3 / -1;
+    }
+
+    .projects__item--spotless .projects__result {
+        grid-area: 3 / 1;
+        text-align: left;
+    }
+
+    .projects__item--spotless .projects__go {
+        grid-area: 3 / 2;
+        justify-self: end;
+    }
+}

@@ -1,0 +1,837 @@
+/* ==========================================================================
+   Spotless Case Study — Native Ramish Shahid Visual & Interaction Language
+   ========================================================================== */
+
+.topo {
+    display: none !important;
+}
+
+.spotless-page {
+    background: var(--sand);
+    color: var(--ink);
+}
+
+/* 1. Top Reading Progress */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--olive);
+    z-index: 60;
+    pointer-events: none;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        @keyframes spotless-reading-progress {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        .reading-progress {
+            animation: spotless-reading-progress auto linear;
+            animation-timeline: scroll(root block);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reading-progress {
+        display: none;
+    }
+}
+
+/* 2. Subpage Header */
+.bar--subpage {
+    position: relative;
+    z-index: 10;
+}
+
+@media (max-width: 720px) {
+    .bar--subpage {
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+    }
+
+    .bar--subpage nav {
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* 3. Hero with Fanned Interactive Creative Stack */
+.spotless-hero {
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5.5rem);
+    overflow: hidden;
+}
+
+.spotless-hero__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--olive-deep);
+    text-decoration: none;
+    min-block-size: 44px;
+    transition: color 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.spotless-hero__back:hover {
+    color: var(--olive);
+    transform: translateX(-4px);
+}
+
+.spotless-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    margin-top: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.spotless-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
+}
+
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: var(--kraft);
+    color: var(--ink);
+    border: 1px solid rgba(38, 16, 12, 0.12);
+}
+
+.meta-pill--accent {
+    background: var(--olive);
+    color: var(--shirt);
+    border-color: var(--olive);
+}
+
+.spotless-hero__title {
+    font-variation-settings: "opsz" 96, "wdth" 75;
+    letter-spacing: -0.04em;
+    font-size: clamp(3.75rem, 11vw, 8.75rem);
+    font-weight: 800;
+    line-height: 0.86;
+    color: var(--ink);
+    margin: 0;
+}
+
+.spotless-hero__lead {
+    margin: 1.35rem 0 0;
+    max-width: 40ch;
+    font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--olive-deep);
+}
+
+.spotless-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.spotless-hero__actions .button {
+    min-block-size: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Interactive Fanned 3-Card Showcase */
+.hero-fan {
+    position: relative;
+    height: clamp(21rem, 36vw, 27rem);
+    display: grid;
+    place-items: center;
+    perspective: 1000px;
+}
+
+.hero-fan__card {
+    position: absolute;
+    width: clamp(11.5rem, 19vw, 15rem);
+    aspect-ratio: 4 / 5;
+    border-radius: 1.15rem;
+    overflow: hidden;
+    border: 2px solid rgba(38, 16, 12, 0.14);
+    background: var(--ink);
+    padding: 0;
+    cursor: zoom-in;
+    box-shadow: 0 24px 48px -18px rgba(38, 16, 12, 0.35);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s ease,
+                z-index 0s;
+}
+
+.hero-fan__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-fan__card--left {
+    transform: translate(-34%, 6%) rotate(-9deg) scale(0.92);
+    z-index: 1;
+}
+
+.hero-fan__card--right {
+    transform: translate(34%, 8%) rotate(9deg) scale(0.92);
+    z-index: 2;
+}
+
+.hero-fan__card--center {
+    transform: translate(0, -2%) rotate(-1.5deg);
+    z-index: 3;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hero-fan:hover .hero-fan__card--left {
+        transform: translate(-48%, 4%) rotate(-13deg) scale(0.95);
+    }
+
+    .hero-fan:hover .hero-fan__card--right {
+        transform: translate(48%, 6%) rotate(13deg) scale(0.95);
+    }
+
+    .hero-fan:hover .hero-fan__card--center {
+        transform: translate(0, -6%) rotate(0deg) scale(1.03);
+    }
+
+    .hero-fan .hero-fan__card:hover {
+        z-index: 5;
+        transform: translateY(-14px) scale(1.06) rotate(0deg);
+        box-shadow: 0 32px 60px -16px rgba(38, 16, 12, 0.48);
+    }
+}
+
+/* 4. Sections & Editorial Typography */
+.cs-section {
+    padding-block: var(--section);
+}
+
+.cs-section--kraft {
+    background: var(--kraft);
+    border-block: 1px solid var(--line);
+}
+
+.cs-kicker {
+    margin: 0 0 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--olive);
+}
+
+.cs-lead {
+    margin: 1.25rem 0 0;
+    max-width: 54ch;
+    color: var(--olive-deep);
+    font-size: 1.12rem;
+    line-height: 1.65;
+}
+
+/* 5. Large Scroll-Darkening Editorial Paragraphs */
+.editorial-reveal {
+    max-width: 50rem;
+    margin: 2rem 0 0;
+    font-variation-settings: "opsz" 48, "wdth" 85;
+    letter-spacing: -0.022em;
+    font-size: clamp(1.5rem, 3vw, 2.55rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+.editorial-line {
+    display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html.motion .editorial-reveal.is-lined .editorial-line {
+        opacity: 0.38;
+        will-change: opacity;
+    }
+
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+        @keyframes editorial-line-reveal {
+            from { opacity: 0.38; }
+            to { opacity: 1; }
+        }
+
+        html.motion .editorial-reveal.is-lined .editorial-line {
+            animation: editorial-line-reveal auto linear both;
+            animation-timeline: view();
+            animation-range: entry 15% cover 46%;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .editorial-line {
+        opacity: 1 !important;
+        animation: none !important;
+    }
+}
+
+/* 6. What We Did — Split Narrative + Interactive 3D Ad Deck */
+.did-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+}
+
+.did-tracks {
+    display: grid;
+    gap: 1rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.did-track {
+    border-top: 1px solid var(--line);
+    padding-top: 1.15rem;
+}
+
+.did-track h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.did-track p {
+    margin: 0;
+    color: var(--olive-deep);
+    font-size: 1.02rem;
+    line-height: 1.55;
+    max-width: 44ch;
+}
+
+/* Interactive Ad Deck (mirrors Ramish's campaign-deck style) */
+.ad-deck-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 26rem;
+    width: 100%;
+    margin-inline: auto;
+}
+
+.ad-deck-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.ad-deck-counter {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--olive-deep);
+}
+
+.ad-deck-counter strong {
+    color: var(--ink);
+}
+
+.ad-deck-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.ad-deck-btn {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--ink);
+    color: var(--sand);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ad-deck-btn:hover {
+    background: var(--olive);
+    transform: scale(1.06);
+}
+
+.ad-deck {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    perspective: 1200px;
+}
+
+.ad-deck__card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.35rem;
+    overflow: hidden;
+    background: var(--ink);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 50px -14px rgba(38, 16, 12, 0.4);
+    transform-origin: center bottom;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.4s ease,
+                filter 0.4s ease;
+    cursor: pointer;
+    padding: 0;
+}
+
+.ad-deck__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ad-deck__pill {
+    position: absolute;
+    left: 0.85rem;
+    top: 0.85rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(22, 10, 8, 0.82);
+    color: var(--sand);
+    font-size: 0.76rem;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ad-deck__inspect {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(250, 241, 239, 0.92);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 0;
+    cursor: zoom-in;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+}
+
+.ad-deck-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.ad-deck-dot {
+    height: 0.45rem;
+    width: 1.25rem;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    background: rgba(38, 16, 12, 0.2);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.ad-deck-dot.is-active {
+    width: 2.35rem;
+    background: var(--olive);
+}
+
+/* 7. Results — Native Ramish Oversized Stats + Hover-Wipe Campaign Rows */
+.results-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+    gap: 1.5rem clamp(1.5rem, 3.5vw, 2.75rem);
+    margin: clamp(2rem, 5vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.results-stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.results-stats strong {
+    font-variation-settings: "opsz" 96, "wdth" 75;
+    letter-spacing: -0.03em;
+    color: var(--olive);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.85rem, 5.8vw, 4.75rem);
+    font-weight: 800;
+    line-height: 0.9;
+}
+
+.results-stats span {
+    color: var(--olive-deep);
+    font-size: 0.96rem;
+    max-width: 22ch;
+}
+
+.results-note {
+    margin: 1.5rem 0 0;
+    color: var(--olive-deep);
+    font-size: 0.95rem;
+    max-width: 68ch;
+    line-height: 1.55;
+}
+
+.results-note strong {
+    color: var(--ink);
+}
+
+/* Full-width Crimson Hover-Wipe Campaign Rows (mirrors .projects a) */
+.campaign-rows {
+    border-top: 1px solid var(--line);
+    margin: clamp(2rem, 5vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.campaign-row {
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(5.5rem, 0.55fr));
+    align-items: center;
+    gap: 0.65rem 1.5rem;
+    padding: 1.45rem 0;
+    position: relative;
+    isolation: isolate;
+    transition: padding-inline 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .campaign-row::before {
+        content: "";
+        position: absolute;
+        inset: 0 calc(var(--gutter) * -1);
+        z-index: -1;
+        background: var(--olive);
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.42s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+
+    .campaign-row:hover::before {
+        transform: scaleY(1);
+    }
+}
+
+.campaign-row:hover {
+    color: var(--shirt);
+    padding-inline: 1rem;
+}
+
+.campaign-row__name {
+    font-variation-settings: "opsz" 48, "wdth" 85;
+    letter-spacing: -0.015em;
+    font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.campaign-row__metric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.campaign-row__metric strong {
+    display: block;
+    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--olive);
+    transition: color 0.2s ease;
+}
+
+.campaign-row__metric span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--olive-deep);
+    transition: color 0.2s ease;
+}
+
+.campaign-row:hover .campaign-row__metric strong,
+.campaign-row:hover .campaign-row__metric span {
+    color: var(--shirt);
+}
+
+.campaign-row--total {
+    background: var(--kraft);
+    padding-inline: 1rem;
+    border-radius: 0.75rem;
+    margin-top: 0.5rem;
+    border-bottom: 0;
+}
+
+.campaign-row--total::before {
+    display: none;
+}
+
+.campaign-row--total:hover {
+    color: var(--ink);
+}
+
+.campaign-row--total:hover .campaign-row__metric strong {
+    color: var(--olive);
+}
+
+.campaign-row--total:hover .campaign-row__metric span {
+    color: var(--olive-deep);
+}
+
+/* 8. Social Media Strategy — Tilted Horizontal Strip (mirrors .services + .strip) */
+.strategy-strip {
+    margin-top: clamp(2rem, 4.5vw, 3rem);
+}
+
+.strategy-strip__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.strategy-strip__hint {
+    margin: 0;
+    color: var(--olive-deep);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.strategy-strip__track {
+    margin: 1.5rem calc(var(--gutter) * -1) 0;
+    padding: 1rem var(--gutter) 1.5rem;
+    display: flex;
+    gap: 1.35rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    list-style: none;
+}
+
+.strategy-card {
+    flex: 0 0 clamp(15.5rem, 26vw, 20.5rem);
+    scroll-snap-align: start;
+    background: var(--shirt);
+    border-radius: 1.25rem;
+    padding: 0.85rem 0.85rem 1.25rem;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 38px -26px rgba(38, 16, 12, 0.28);
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .strategy-card:nth-child(odd) {
+        transform: rotate(-1.5deg);
+    }
+
+    .strategy-card:nth-child(even) {
+        transform: rotate(1.5deg);
+    }
+
+    .strategy-card:hover {
+        transform: translateY(-10px) rotate(0deg);
+    }
+}
+
+.strategy-card__btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0.85rem;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--sand);
+    cursor: zoom-in;
+}
+
+.strategy-card__btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.strategy-card:hover .strategy-card__btn img {
+    transform: scale(1.04);
+}
+
+.strategy-card__zoom {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(38, 16, 12, 0.84);
+    color: var(--sand);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.strategy-card__cap {
+    padding: 0.85rem 0.35rem 0;
+    display: grid;
+    gap: 0.22rem;
+}
+
+.strategy-card__cap strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.strategy-card__cap span {
+    font-size: 0.88rem;
+    color: var(--olive-deep);
+    line-height: 1.45;
+}
+
+/* 9. Native Lightbox Dialog */
+.creative-lightbox {
+    border: 0;
+    border-radius: 1.35rem;
+    background: var(--sand);
+    color: var(--ink);
+    padding: clamp(1rem, 3vw, 1.45rem);
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    box-shadow: 0 36px 80px -24px rgba(18, 8, 6, 0.55);
+}
+
+.creative-lightbox:modal {
+    overscroll-behavior: contain;
+}
+
+.creative-lightbox::backdrop {
+    background: rgba(22, 10, 8, 0.78);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.creative-lightbox__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.creative-lightbox__title {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.creative-lightbox__caption {
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+    color: var(--olive-deep);
+}
+
+.creative-lightbox__close {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--kraft);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.creative-lightbox__close:hover {
+    background: var(--ink);
+    color: var(--sand);
+}
+
+.creative-lightbox__img {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 10rem);
+    object-fit: contain;
+    border-radius: 0.8rem;
+    background: var(--kraft);
+    display: block;
+}
+
+/* 10. Closing CTA */
+.cta-wrap {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3.5rem, 8vw, 6rem);
+}
+
+.case__cta--spotless {
+    margin-top: 0;
+}
+
+/* 11. Responsive */
+@media (max-width: 860px) {
+    .spotless-hero__grid,
+    .did-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-fan {
+        height: 19rem;
+    }
+
+    .campaign-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .campaign-row__name {
+        grid-column: 1 / -1;
+    }
+
+    .campaign-row__metric {
+        text-align: left;
+    }
+}
+
+@media (max-width: 560px) {
+    .results-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .results-stats li:first-child {
+        grid-column: 1 / -1;
+    }
+}
